@@ -153,6 +153,7 @@ Each pair is a curvature and bending moment. The law inserts the origin `(0, 0)`
 3. Set to `true` if the UDSM file was written in FORTRAN. Type: boolean.
 4. The UMAT parameters. Type: array of values. For various commonly used soil models see [details.](#umat-parameters-format)
 5. Toggle to use the Hencky strain measure (natural/logarithmic strain). Type: boolean. Note: this should be used together with `move_mesh_flag` [solver settings in ProjectParameters.json](project_parameters.md#solver-settings-block-structure-format) and have the same value.
+5. Toggle to use the Hencky strain measure (natural/logarithmic strain). Type: boolean. Note: this should be used together with `move_mesh_flag` [solver settings in ProjectParameters.json](project_parameters.md#solver-settings-block-structure-format) and have the same value.
 
 
 ### UMAT parameters format

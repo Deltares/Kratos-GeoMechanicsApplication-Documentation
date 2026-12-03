@@ -196,11 +196,15 @@ Allowed values: `Modelers.KratosMultiphysics.ImportMDPAModeler`.
 12. {{ echo_level }}
 13. Solver storage behaviour. Type: boolean.
 14. Compute reaction forces. Type: boolean.
+14. Compute reaction forces. Type: boolean.
 15. Update nodal positions with displacement for a geometrically non-linear analysis. Type: boolean.
 16. Function to rebuild the system with its degrees of freedom at each step. Type: boolean.
 17. Implementation detail of Kratos. Type: boolean. Here: always true.
 18. Calculation type. Type: string. Allowed values: `static`, `quasi_static`, `dynamic`, `transient_groundwater_flow`, `steady_state_groundwater_flow`.
 19. Time integration scheme. Type: string. Allowed values: `newmark`, `backward_euler`.
+20. Reset total displacements and rotations at stage start. Type: boolean.
+21. Iterative strategy. Type: string. Options include `newton_raphson`, `newton_raphson_with_piping`, `newton_raphson_with_seepage`, `quasi_newton`, `linear` and `line_search`.
+22. Convergence criterion type. Type: string. For the U_Pw solver, options include `displacement_criterion`, `water_pressure_criterion`, `residual_criterion`, `and_criterion`, `or_criterion` and `displacement_and_water_pressure_criterion`. The available criteria depend on the solver.
 20. Reset total displacements and rotations at stage start. Type: boolean.
 21. Iterative strategy. Type: string. Options include `newton_raphson`, `newton_raphson_with_piping`, `newton_raphson_with_seepage`, `quasi_newton`, `linear` and `line_search`.
 22. Convergence criterion type. Type: string. For the U_Pw solver, options include `displacement_criterion`, `water_pressure_criterion`, `residual_criterion`, `and_criterion`, `or_criterion` and `displacement_and_water_pressure_criterion`. The available criteria depend on the solver.
@@ -236,6 +240,23 @@ Allowed values: `Modelers.KratosMultiphysics.ImportMDPAModeler`.
 54. Rayleigh damping factor for the mass matrix contribution to the damping matrix. Type: float.
 55. Rayleigh damping factor for the stiffness matrix contribution to the damping matrix. Type: float.
 56. Maximum number of piping iterations. Type: integer.
+
+For inputs created before 10.4.4, replace `reset_displacements` with `reset_totals`. The Python solver maps the old setting to the new one with a deprecation warning. The separate `calculate_reactions` setting is deprecated and ignored; remove it and set `compute_reactions` explicitly to the desired value instead.
+
+##### Quasi-Newton strategy
+
+The `quasi_newton` solver strategy can be configured as follows:
+
+```json
+{
+    "strategy_type": "quasi_newton",
+    "quasi_newton_type": "lbfgs",
+    "quasi_newton_restart_interval": 100,
+    "quasi_newton_max_rank": 10
+}
+```
+
+`quasi_newton_type` selects `lbfgs` or `broyden`. The positive integer `quasi_newton_restart_interval` controls how often the initial stiffness matrix is rebuilt, and the positive integer `quasi_newton_max_rank` limits stored low-rank updates. The values above are the Python solver defaults. The strategy internally uses a direct sparse LU solver without scaling to reuse the stiffness factorization.
 
 For inputs created before 10.4.4, replace `reset_displacements` with `reset_totals`. The Python solver maps the old setting to the new one with a deprecation warning. The separate `calculate_reactions` setting is deprecated and ignored; remove it and set `compute_reactions` explicitly to the desired value instead.
 
