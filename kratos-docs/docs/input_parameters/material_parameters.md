@@ -80,6 +80,12 @@ If tension cut-off is desired:
 }
 ```
 
+1. {{ geo_cohesion }}
+2. {{ geo_friction_angle }}
+3. {{ geo_dilatancy_angle }}
+4. Enable the tension cut-off. Type: boolean.
+5. {{ geo_tensile_strength }}
+
 If tension cut-off is not desired, set `"GEO_ENABLE_TENSION_CUT_OFF": false` or omit it entirely. Example:
 ```json
 {
@@ -94,7 +100,6 @@ If tension cut-off is not desired, set `"GEO_ENABLE_TENSION_CUT_OFF": false` or 
 2. {{ geo_friction_angle }}
 3. {{ geo_dilatancy_angle }}
 4. Enable the tension cut-off. Type: boolean.
-5. {{ geo_tensile_strength }}
 
 Setting `GEO_ENABLE_TENSION_CUT_OFF` to `false` disables the cut-off; omit `GEO_TENSILE_STRENGTH` in this case. When the flag is `true`, tensile strength is required. If the flag is omitted, the cut-off is enabled when tensile strength is supplied and disabled otherwise.
 
@@ -126,7 +131,7 @@ For adaptive constitutive substepping, the Mohr-Coulomb and interface Coulomb la
 4. `THICKNESS_EFFECTIVE_Y` is the effective thickness in the y-direction. Type: number.
 5. `GEO_PIECEWISE_LINEAR_MOMENT_LAW` is the piecewise-linear moment-curvature law. Type: array of pairs.
 
-Each pair is a curvature and bending moment. The law inserts the origin `(0, 0)`, so the first supplied curvature and moment must be non-zero. Curvatures must increase strictly and moments must be non-decreasing. The backbone is mirrored for negative curvature and remains constant beyond its last point. Optionally, a positive `GEO_UNLOADING_RELOADING_MODULUS` enables unloading and reloading; without it the response follows the backbone. The segment slopes must also satisfy the material checks described in the [implementation](https://github.com/KratosMultiphysics/Kratos/blob/v10.4.4/applications/GeoMechanicsApplication/custom_constitutive/piecewise_linear_moment_capacity_plane_strain_constitutive_law.cpp).
+Each pair is a curvature and bending moment. The law inserts the origin `(0, 0)`, so the first supplied curvature and moment must be non-zero. Curvatures must increase strictly and moments must be non-decreasing. The backbone is mirrored for negative curvature and remains constant beyond its last point. Optionally, a positive `GEO_UNLOADING_RELOADING_MODULUS` enables unloading and reloading; without it the response follows the backbone. For more details, see the [upstream documentation](https://github.com/KratosMultiphysics/Kratos/blob/v10.4.4/applications/GeoMechanicsApplication/custom_constitutive/README.md#3-piecewise-linear-momentcapacity-plane-strain-law).
 
 
 ### User-defined soil model (UDSM) for plane strain models
